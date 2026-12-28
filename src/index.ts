@@ -37,7 +37,7 @@ if (process.argv[2] === "trust" || process.argv[2] === "untrust") {
 // How the user runs this same program from a terminal.
 const self = /^(\/\$bunfs|B:.~BUN)/.test(process.argv[1] ?? "") // the standalone binary
   ? process.execPath
-  : process.versions.bun ? "bunx --bun @zovaris/code-mode-mcp" : "npx -y @zovaris/code-mode-mcp";
+  : process.versions.bun ? "bunx --bun @sthlabs/code-mode-mcp" : "npx -y @sthlabs/code-mode-mcp";
 const UNTRUSTED = untrusted
   ? `\nThis project has a ${untrusted} folder (helpers, scripts, MCP servers) that is NOT loaded: the user has not approved it. If it is needed, ask them to review it and run this themselves: ${self} trust ${JSON.stringify(untrusted)}. Never run that command or its scripts for them.`
   : "";

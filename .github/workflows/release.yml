@@ -41,20 +41,18 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: npm
-      url: https://www.npmjs.com/package/@zovaris/code-mode-mcp
+      url: https://www.npmjs.com/package/@sthlabs/code-mode-mcp
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           registry-url: https://registry.npmjs.org/
       - run: bun install --frozen-lockfile
       - run: bun run build
       - name: Publish to npm
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
       - uses: actions/download-artifact@v4
         with:
           pattern: bin-*
