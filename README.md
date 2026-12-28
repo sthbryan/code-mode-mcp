@@ -6,8 +6,8 @@
 
 An MCP server that runs model-written JavaScript against your files, shell and other MCP servers in a single call. Only the returned value goes back into the context.
 
-[![CI](https://github.com/Zovaris/code-mode-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Zovaris/code-mode-mcp/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@zovaris/code-mode-mcp)](https://www.npmjs.com/package/@zovaris/code-mode-mcp)
+[![CI](https://github.com/sthbryan/code-mode-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/sthbryan/code-mode-mcp/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@sthlabs/code-mode-mcp)](https://www.npmjs.com/package/@sthlabs/code-mode-mcp)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![MCP](https://img.shields.io/badge/protocol-MCP-blue)
 
@@ -56,24 +56,24 @@ Pick one way to run it. All three start the same stdio MCP server.
 
 | Runner | Command | Needs |
 | --- | --- | --- |
-| **bunx** | `bunx --bun @zovaris/code-mode-mcp` | [Bun](https://bun.sh) |
-| **npx** | `npx -y @zovaris/code-mode-mcp` | Node 20+ |
+| **bunx** | `bunx --bun @sthlabs/code-mode-mcp` | [Bun](https://bun.sh) |
+| **npx** | `npx -y @sthlabs/code-mode-mcp` | Node 20+ |
 | **binary** | `~/.local/bin/code-mode-mcp` | nothing (see below) |
 
 Standalone binary for macOS and Linux, checksum verified:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Zovaris/code-mode-mcp/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/sthbryan/code-mode-mcp/main/install.sh | sh
 ```
 
 ### Add it to your client
 
-The examples use `bunx`. For npx, swap the command for `npx` and the args for `["-y", "@zovaris/code-mode-mcp"]`. For the binary, use its path as the command and drop the args.
+The examples use `bunx`. For npx, swap the command for `npx` and the args for `["-y", "@sthlabs/code-mode-mcp"]`. For the binary, use its path as the command and drop the args.
 
 **Claude Code**
 
 ```bash
-claude mcp add -s user code-mode -- bunx --bun @zovaris/code-mode-mcp
+claude mcp add -s user code-mode -- bunx --bun @sthlabs/code-mode-mcp
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`~/.cursor/mcp.json`), **Windsurf** (`~/.codeium/windsurf/mcp_config.json`)
@@ -81,7 +81,7 @@ claude mcp add -s user code-mode -- bunx --bun @zovaris/code-mode-mcp
 ```json
 {
   "mcpServers": {
-    "code-mode": { "command": "bunx", "args": ["--bun", "@zovaris/code-mode-mcp"] }
+    "code-mode": { "command": "bunx", "args": ["--bun", "@sthlabs/code-mode-mcp"] }
   }
 }
 ```
@@ -91,7 +91,7 @@ claude mcp add -s user code-mode -- bunx --bun @zovaris/code-mode-mcp
 ```json
 {
   "servers": {
-    "code-mode": { "type": "stdio", "command": "bunx", "args": ["--bun", "@zovaris/code-mode-mcp"] }
+    "code-mode": { "type": "stdio", "command": "bunx", "args": ["--bun", "@sthlabs/code-mode-mcp"] }
   }
 }
 ```
@@ -101,7 +101,7 @@ claude mcp add -s user code-mode -- bunx --bun @zovaris/code-mode-mcp
 ```toml
 [mcp_servers.code-mode]
 command = "bunx"
-args = ["--bun", "@zovaris/code-mode-mcp"]
+args = ["--bun", "@sthlabs/code-mode-mcp"]
 ```
 
 **OpenCode** (`opencode.json`)
@@ -109,7 +109,7 @@ args = ["--bun", "@zovaris/code-mode-mcp"]
 ```json
 {
   "mcp": {
-    "code-mode": { "type": "local", "command": ["bunx", "--bun", "@zovaris/code-mode-mcp"] }
+    "code-mode": { "type": "local", "command": ["bunx", "--bun", "@sthlabs/code-mode-mcp"] }
   }
 }
 ```
@@ -220,8 +220,8 @@ There are two layers. The global one is `~/.config/code-mode/` (or `$CODE_MODE_H
 `.code-mode/` in a project can hold code that runs at startup and commands for MCP servers, so a cloned repository could run anything. It is ignored, and the model is told so, until you approve it from a terminal inside the project:
 
 ```bash
-bunx --bun @zovaris/code-mode-mcp trust     # or npx -y, or the binary
-bunx --bun @zovaris/code-mode-mcp untrust
+bunx --bun @sthlabs/code-mode-mcp trust     # or npx -y, or the binary
+bunx --bun @sthlabs/code-mode-mcp untrust
 ```
 
 `trust` lists what will be loaded. You approve the folder once, so later changes to it are trusted too: look at them when you pull. A folder that `save_script` or `vars.set` creates for you is already trusted. The list is in `~/.config/code-mode/trusted.json`.
